@@ -1,0 +1,193 @@
+[
+  {
+    "id": 494775589,
+    "tag_name": "injector-v1.2.1",
+    "name": "QimeraProjectInjector v1.2.1",
+    "published_at": "2026-12-23T15:09:58Z",
+    "created_at": "2026-12-23T05:56:33Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/injector-v1.2.1",
+    "body": "**Full Changelog**: https://github.com/QimeraVP-org/QimeraProjectInjector/compare/v1.2.0...v1.2.1\n\n### Release Reference\n- **Source Repo:** `QimeraVP-org/QimeraProjectInjector`\n- **Source Tag:** `v1.2.1`\n- **Commit:** `cf90f9c`\n",
+    "assets": [
+      {
+        "id": 928711296,
+        "name": "QimeraProjectInjector-v1.2.1-win-x64.zip",
+        "size": 11723556,
+        "content_type": "application/zip",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.2.1/QimeraProjectInjector-v1.2.1-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/928711296"
+      },
+      {
+        "id": 928711297,
+        "name": "SHA256SUMS.txt",
+        "size": 107,
+        "content_type": "text/plain",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.2.1/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/928711297"
+      }
+    ]
+  },
+  {
+    "id": 493996110,
+    "tag_name": "qimera-ue-v1.2.0",
+    "name": "QimeraUE v1.2.0",
+    "published_at": "2026-12-23T04:15:52Z",
+    "created_at": "2026-12-22T21:49:06Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/qimera-ue-v1.2.0",
+    "body": "# Release Notes\r\n\r\n- **Release Date:** 2026-12-22\r\n- **Previous Release:** `v1.0.0`\r\n- **Commit:** `eeb68103`\r\n- **Hub Release Tag:** `qimera-ue-v1.2.0` (`QimeraVP-org/QimeraAllReleases`)\r\n- **Platform:** Windows 10 / Windows 11 (x64) \u2014 Unreal Engine 5.6\r\n- **Full Changelog:** https://github.com/QimeraVP-org/QimeraDevelopment/compare/v1.0.0...v1.2.0\r\n\r\n---\r\n\r\n## Summary\r\n\r\n`v1.2.0` introduces the **`ViewportTranslucentProxy`** RDG subsystem for real-time floor reflections and shadows on translucent broadcast graphics, consolidates scene performance presets into **`QimeraPerformance.uasset`**, adds a persistent **Ray Traced Translucency opt-in guard** (`r.RayTracedTranslucency.Allowed` disabled by default to prevent GPU TDRs), fixes critical runtime crashes and stalls (including a `UFunction` `ParmsSize` Mimalloc heap overflow, `ZEDLiveLink` cross-thread UAF, Editor startup BP cascade, ISM shadow moves, and `/None` `FlushAsyncLoading` stalls), and updates `Publish-QimeraUERelease` to publish binary-only Unreal Engine 5.6 SDK packages to **`QimeraAllReleases`**.\r\n\r\n---\r\n\r\n## Release Assets\r\n\r\n| File | Description |\r\n| :--- | :--- |\r\n| **`QimeraUE-v1.2.0-win-x64.zip`** *(or split parts `.zip.001`, `.zip.002`, \u2026 + `Join-QimeraUE-v1.2.0-Parts.bat` if > 1950 MiB)* | Binary-only Unreal Engine 5.6 Editor SDK distribution |\r\n| **`SHA256SUMS.txt`** | SHA-256 checksums for verifying the archive (and split parts) |\r\n\r\n---\r\n\r\n## What's New Since `v1.0.0`\r\n\r\n### 1. New `ViewportTranslucentProxy` Subsystem & Material Pipeline\r\n- Added `UQimeraViewportTranslucentProxySubsystem`, RDG global shaders (`QimeraViewportTranslucentProxyShaders`, `QimeraViewportTranslucentProxyPass.usf`), `FQimeraTranslucentProxyMaterialBuilder`, and `M_TranslucentRTProxy.uasset` (`QimeraCompose` / `QimeraComposeEditor`):\r\n  - Captures eligible `BLEND_Translucent` broadcast graphics (`BA_NBA02_BP`, `BA_NFL01_BP`, `BA_VirtualScreen_V`, etc., plus opt-in `BG` actors tagged `\"TranslucentProxy\"`) into proxy cards (`512\u00d7512` Virtual Set / `256\u00d7256` AR ExternalAlpha) to generate floor reflections and shadows without expanding `SceneTextures` under DLSS `50%`.\r\n  - Applies Bayer `512` dithered translucency (`0.06 < Alpha < 0.72`) and solid coverage (`Alpha >= 0.72`), frustum/AR-catcher culling, `bAffectDistanceFieldLighting = false`, and transform caching (`LastAppliedTransform`) to avoid VSM invalidation.\r\n  - Added editor fallback recovery, toolbar menu entry, and console command `Qimera.RebuildTranslucentProxyMaterial` in `QimeraComposeEditor`.\r\n\r\n### 2. Viewport RDG, Cyclorama & Performance Preset Consolidation\r\n- **Consolidated `QimeraPerformance.uasset`:** Merged `NAB2026_5994FPS` and duplicate `HighPerfomance` into `Content/QimeraPerformance.uasset` (LFS-exempt) and updated references across `QimeraCommandExecutor`, `QimeraDLSSSubsystem`, `Tools/QimeraProjectInjector`, and documentation.\r\n- **Viewport Subsystem Updates:** Updated `ViewportAmbient` (including `QimeraCycloramaMeshBuilder`, `QimeraAmbientLightCaster`, and `M_AmbientLightProxy.uasset`), `ViewportForeground`, `ViewportShadow`, `ViewportComposition`, and `SQimeraLayerElementsSection` / `SQimeraConsoleCommandSection`.\r\n- **Ray Traced Translucency Opt-In Guard:** Disabled `r.RayTracedTranslucency.Allowed` and `r.RayTracing.Translucency` by default in `Config/DefaultEngine.ini` to prevent `RayTracedTranslucencyHardwareRayTracingRGS` GPU TDRs, and added a persistent `bAllowRayTracedTranslucency` opt-in toggle with warning in `SQimeraPostProcessSection`.\r\n\r\n### 3. Stability, Crash & Stall Fixes\r\n- **`UFunction` `ParmsSize` Heap Overflow Fix (`QimeraReflectionSubsystem`, `QimeraComposureData`):** Replaced `UFunction::InitializeStruct` / `DestroyStruct` (`PropertiesSize`) on `ParmsSize` buffers in `ExecuteFunctionWithParameters`, `ExecuteFunction`, and `InvokeVPUISceneFunction` with aligned `ParmsSize`-bounded `CPF_Parm` initialization/destruction, eliminating trigger-driven Mimalloc heap corruption crashes in Slate and Niagara.\r\n- **`ZEDLiveLinkSource` Thread-Safety Fix:** Kept `Subjects` mutation strictly on the GameThread, guarded `SourceStatus` with `StatusMutex`, initialized `Client`, preserved `RecvBuffer` capacity, and protected `AsyncTasks` with `AliveToken` + `PacketSequence` to eliminate 48B `FMallocBinned2` cross-thread double-free / use-after-free crashes.\r\n- **Editor Startup & Map Load Optimizations (`QimeraControllersSubsystem`, `QimeraLibrarySubsystem`):** Used `FindObject<UClass>` for `QimeraLauncher_C` in non-game Editor worlds to avoid synchronous Blueprint load cascades on empty startup maps while preserving Multi-Server/Library behavior on Qimera maps and PIE.\r\n- **ISM Shadow Batch & `/None` Stall Fixes:**\r\n  - Copied direct opaque/translucent caster batches per instance (instead of `MoveTemp` inside the instance loop) and forwarded `DirectTranslucentCasterBatches` to `FrameContext` in `QimeraViewportShadowSubsystem`.\r\n  - Rejected exact `/None` and `/None.None` asset leaf paths before `LoadObject` in `VScreenFunctionLibrary` to stop per-frame `FlushAsyncLoading` stalls.\r\n  - Recompiled and saved `QimeraARFunctionLibrary.uasset` and `QimeraServerComunicationMainUI.uasset` to clear UE 5.6 compiler ensures.\r\n\r\n### 4. Release Builder & `QimeraAllReleases` Publishing\r\n- Updated `Tools/ReleaseBuilder/Publish-QimeraUERelease.ps1`, `Publish-QimeraUERelease.bat`, and `Tools/ReleaseBuilder/README.md` to publish binary-only Unreal Engine 5.6 SDK distributions to `QimeraVP-org/QimeraAllReleases` under `qimera-ue-v1.2.0` alongside a matching reference release with `SHA256SUMS.txt` in `QimeraVP-org/QimeraDevelopment` (with optional `-SkipSourceRef`).\r\n\r\n---\r\n\r\n## Commits Since `v1.0.0`\r\n\r\n- `eeb68103` Merge pull request #9 from `QimeraVP-org/5.6-Development_new-features`\r\n- `22e2057a` ci(release): publish source reference release alongside `QimeraAllReleases` UE distribution\r\n- `f58399b7` Merge pull request #8 from `QimeraVP-org/5.6-Development_new-features`\r\n- `46f0a878` Merge pull request #7 from `QimeraVP-org/5.6-Dev-Jaime`\r\n- `77452738` fix: resolve `UFunction` `ParmsSize` heap overflow and add persistent Ray Traced Translucency opt-in guard\r\n- `d19bc44c` fix: resolve `ZEDLiveLink` race, Editor startup ensures, ISM shadow moves, and `/None` stalls\r\n- `19748892` feat: update PowerShell script and README for `QimeraUE` release publishing\r\n- `28030c03` Merge pull request #6 from `QimeraVP-org/5.6-Development_new-features`\r\n- `766b96de` Merge remote-tracking branch `remotes/origin/5.6-Dev-Jaime` into `5.6-Development_new-features`\r\n- `02633cac` feat: consolidate `QimeraPerformance` preset, add `ViewportTranslucentProxy`, and refine viewport RDG/UI subsystems\r\n- `8e669113` feat: add release builder script readme\r\nBinary-only Unreal Engine 5.6 Editor SDK (v1.2.0).\r\n\r\n### Release Reference\r\n- **Source Repo:** `QimeraVP-org/QimeraDevelopment`\r\n- **Source Tag:** `v1.2.0`\r\n- **Commit:** `eeb68103`\r\n\r\n### Checksums (`SHA256SUMS.txt`)\r\n```text\r\n319b0f2c948abf8b3e984062a11c9dabd72bf0c66b44cf5bcf55789892126df3  QimeraUE-v1.2.0-win-x64.zip.001\r\n6057f0cc1539fb8193a06e7ab4c490a4f3023743120f4ca8ec5aa2de51947088  QimeraUE-v1.2.0-win-x64.zip.002\r\nd5f2742637e3be32fd4ae8010c5df88f23eb0816e02f4d74505195998affb461  QimeraUE-v1.2.0-win-x64.zip.003\r\n604e998f8a6493c2748dfe2b70e18fa32c9c0e7c72c81ab2bf8db314dc9b29e2  QimeraUE-v1.2.0-win-x64.zip.004\r\nff9871f0e3b47f64a2ab176fc01d1a740926777e26bbc7b1d31c689ccf2e89f9  Join-QimeraUE-v1.2.0.bat\r\n```",
+    "assets": [
+      {
+        "id": 925688773,
+        "name": "Join-QimeraUE-v1.2.0.bat",
+        "size": 318,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/Join-QimeraUE-v1.2.0.bat",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688773"
+      },
+      {
+        "id": 925688776,
+        "name": "QimeraUE-v1.2.0-win-x64.zip.001",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 8,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/QimeraUE-v1.2.0-win-x64.zip.001",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688776"
+      },
+      {
+        "id": 925688767,
+        "name": "QimeraUE-v1.2.0-win-x64.zip.002",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 8,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/QimeraUE-v1.2.0-win-x64.zip.002",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688767"
+      },
+      {
+        "id": 925688770,
+        "name": "QimeraUE-v1.2.0-win-x64.zip.003",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 8,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/QimeraUE-v1.2.0-win-x64.zip.003",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688770"
+      },
+      {
+        "id": 925688784,
+        "name": "QimeraUE-v1.2.0-win-x64.zip.004",
+        "size": 1074746022,
+        "content_type": "application/octet-stream",
+        "download_count": 7,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/QimeraUE-v1.2.0-win-x64.zip.004",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688784"
+      },
+      {
+        "id": 925688828,
+        "name": "SHA256SUMS.txt",
+        "size": 483,
+        "content_type": "text/plain; charset=utf-8",
+        "download_count": 9,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.2.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925688828"
+      }
+    ]
+  },
+  {
+    "id": 494046105,
+    "tag_name": "linksystem-v1.2.0",
+    "name": "QimeraLinkSystem v1.2.0",
+    "published_at": "2026-12-23T05:11:57Z",
+    "created_at": "2026-12-22T21:49:06Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/linksystem-v1.2.0",
+    "body": "# Release Notes\r\n\r\n- **Release Date:** 2026-12-22\r\n- **Previous Release:** `v1.0.0`\r\n- **Commit:** `22fa249`\r\n- **Hub Release Tag:** `linksystem-v1.2.0` (`QimeraVP-org/QimeraAllReleases`)\r\n- **Platform:** Windows 10 / Windows 11 (x64) with Docker Desktop / WSL2\r\n- **Full Changelog:** https://github.com/QimeraVP-org/QimeraLinkSystem/compare/v1.0.0...v1.2.0\r\n\r\n---\r\n\r\n## Summary\r\n\r\n`v1.2.0` enhances the **Mirror Project Sync** workflow with **`content_resources`** and **`custom_folder`** comparison scopes plus a folder-locked **Remote File Browser**, exposes the running **`QIMERA_RELEASE_VERSION`** on the backend health endpoint, fixes `NodeCard` User Sign-in auto-collapse behavior in QimeraHub, and migrates release publishing to **`QimeraAllReleases`**.\r\n\r\n---\r\n\r\n## Release Assets\r\n\r\n| File | Description |\r\n| :--- | :--- |\r\n| **`QimeraLinkSystem-v1.2.0-win-x64.zip`** | Protected Docker release bundle (`qimera-images.tar`, `docker-compose.yml`, `.env` with `GENERATE_ON_FIRST_RUN`, Docker/WSL2 installer, start/stop/firewall scripts, `README.md`) |\r\n| **`SHA256SUMS.txt`** | SHA-256 checksum for verifying the `.zip` archive integrity |\r\n\r\n---\r\n\r\n## What's New Since `v1.0.0`\r\n\r\n### 1. Project Sync Scopes & Remote Folder Browser\r\n- **New Compare Scopes (`syncService.js`, `syncController.js`):**\r\n  - Added `content_resources` and `custom_folder` comparison scopes alongside `full_project` and `content_config` across both synchronous compare and async compare jobs.\r\n  - Added strict path validation (`normalizeAndValidateCustomFolder`) requiring a relative subfolder inside the project (rejecting drive letters, `..` traversal, and null bytes with HTTP `400`).\r\n- **Folder-First Sync Panel & Remote Browser (`SyncPanel.js`, `RemoteFileBrowserModal.js`):**\r\n  - Added `mode=\"folder\"` and `rootLockPath` support to `RemoteFileBrowserModal`, restricting navigation within a locked project root, hiding `Drives`, filtering breadcrumbs, and enabling `Use Current Folder` confirmation.\r\n  - Updated `SyncPanel` source/target defaults to target the project's `Content` folder (`getDefaultSyncFolderPath`) and browse directories directly.\r\n  - Added unit tests in `host/backend/tests/projectSync.test.js` covering custom folder normalization and scope validation.\r\n\r\n### 2. Backend Release Version on Health Endpoint\r\n- Exposed `QIMERA_RELEASE_VERSION` (injected into `ops/release/docker-compose.release.yml`, with fallback to `package.json` version) as the `version` field in `GET /health` (`host/backend/src/routes/opsRouter.js`), enabling `QimeraProjectInjector` and LAN probes to identify the exact deployed server version.\r\n\r\n### 3. QimeraHub UI Fix\r\n- **Auto-Collapse Authenticated `NodeCard` Sign-In (`NodeCard.js`):** Automatically collapses the **User Sign-in** panel when a workstation node transitions to or loads in an authenticated state (`signInStatus.authenticated` or `node.authState.authenticated`), while preserving the `\u2713 Signed in` badge in the collapsed header.\r\n\r\n### 4. Unified `QimeraAllReleases` CI & Release Pipeline\r\n- Updated `.github/workflows/release.yml` to publish `QimeraLinkSystem-v1.2.0-win-x64.zip` and `SHA256SUMS.txt` to `QimeraVP-org/QimeraAllReleases` under `linksystem-v1.2.0`, alongside a reference release with `SHA256SUMS.txt` in `QimeraVP-org/QimeraLinkSystem`.\r\n\r\n---\r\n\r\n## Upgrade Notes (from `v1.0.0`)\r\n\r\n- Extract `QimeraLinkSystem-v1.2.0-win-x64.zip`, run `Stop-QimeraLink.bat` on the existing installation, update the bundle files (preserving your existing `.env` secrets if upgrading in place), and run `Start-QimeraLink.bat` to load the updated images (`QIMERA_RELEASE_VERSION` is injected automatically into `docker-compose.yml`).\r\n\r\n---\r\n\r\n## Commits Since `v1.0.0`\r\n\r\n- `22fa249` feat(sync): add `content_resources` and `custom_folder` compare scopes with remote folder browser\r\n- `3e58262` ci(release): publish source reference release alongside `QimeraAllReleases` distribution\r\n- `a70a7b4` update: release updates\r\n- `32628be` ci(release): publish `QimeraLinkSystem` releases to `QimeraAllReleases` under `linksystem` tag\r\n- `b0a2b06` fix(hub): auto-collapse `NodeCard` User Sign-in section when authenticated\r\n- `033bb95` feat(ops): expose `QIMERA_RELEASE_VERSION` on backend health endpoint\r\n\r\n**Full Changelog**: https://github.com/QimeraVP-org/QimeraLinkSystem/compare/v1.0.0...v1.2.0\r\n\r\n### Release Reference\r\n- **Source Repo:** `QimeraVP-org/QimeraLinkSystem`\r\n- **Source Tag:** `v1.2.0`\r\n- **Commit:** `22fa249`\r\n",
+    "assets": [
+      {
+        "id": 925925577,
+        "name": "QimeraLinkSystem-v1.2.0-win-x64.zip",
+        "size": 264821995,
+        "content_type": "application/zip",
+        "download_count": 1,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.2.0/QimeraLinkSystem-v1.2.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925925577"
+      },
+      {
+        "id": 925925576,
+        "name": "SHA256SUMS.txt",
+        "size": 102,
+        "content_type": "text/plain",
+        "download_count": 2,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.2.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925925576"
+      }
+    ]
+  },
+  {
+    "id": 494085392,
+    "tag_name": "injector-v1.2.0",
+    "name": "QimeraProjectInjector v1.2.0",
+    "published_at": "2026-12-23T05:57:08Z",
+    "created_at": "2026-12-22T21:49:06Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/injector-v1.2.0",
+    "body": "# Release Notes\r\n\r\n- **Release Date:** 2026-12-23\r\n- **Previous Release:** `v1.0.0`\r\n- **Commit:** `618e00b`\r\n- **Hub Release Tag:** `injector-v1.2.0` (`QimeraVP-org/QimeraAllReleases`)\r\n- **Platform:** Windows 10 / Windows 11 (x64)\r\n- **Runtime Requirement:** Standalone portable bundle (official PSF-signed Embeddable Python `3.11.9` + native C# `QimeraProjectInjector.exe` launcher) \u2014 **no Python or Node.js installation required**\r\n- **Full Changelog:** https://github.com/QimeraVP-org/QimeraProjectInjector/compare/v1.0.0...v1.2.0\r\n\r\n---\r\n\r\n## Summary\r\n\r\n`v1.2.0` transforms `QimeraProjectInjector` from a standalone Unreal Engine 5.6 project injector into a full **Qimera Virtual Production Ecosystem Orchestrator**, adding in-app release management for **QimeraRelease (UE 5.6 SDK)**, **QimeraHubNode**, and **QimeraLinkSystem** via `QimeraAllReleases`, configurable SDK storage with **Windows long-path (`>260` chars) extraction support**, and migrating distribution from an unsigned PyInstaller `.exe` to a **PSF-signed embedded Python bundle** with a native C# launcher.\r\n\r\n---\r\n\r\n## Release Assets\r\n\r\n| File | Description |\r\n| :--- | :--- |\r\n| **`QimeraProjectInjector-v1.2.0-win-x64.zip`** | Portable distribution containing `QimeraProjectInjector.exe`, PSF-signed `runtime\\`, compiled `app\\`, `web\\`, `VERSION`, and `README.md` |\r\n| **`SHA256SUMS.txt`** | SHA-256 checksum for verifying the `.zip` archive integrity |\r\n\r\n---\r\n\r\n## What's New Since `v1.0.0`\r\n\r\n### 1. PSF-Signed Embedded Python Distribution & Native C# Launcher\r\n- **Replaced PyInstaller `--onefile` build** with a portable bundle powered by the official **Python Software Foundation-signed** Windows Embeddable Python `3.11.9` runtime (`runtime\\python.exe` / `runtime\\pythonw.exe`) and pre-compiled `.pyc` application modules (`app\\server.pyc`, `app\\injector_core.pyc`) with no `.py` source files shipped in `app\\`, reducing Windows Defender and browser false positives.\r\n- **Added native C# `QimeraProjectInjector.exe` launcher stub** (`scripts/QimeraLauncher.cs`) supporting double-click GUI launch, `.uproject` drag-and-drop, and console mode (`--cli`, `--version`, `--no-browser`, `--source-root`) with parent console attachment.\r\n- **Atomic Staged Builds (`scripts/build_exe.py`):** Stages builds in `build\\stage\\QimeraProjectInjector` before swapping into `dist\\QimeraProjectInjector`, falling back safely to `dist\\QimeraProjectInjector.new` if an existing instance is running.\r\n- Added `QIMERA_APP_ROOT` resolution in `injector_core.py` and `server.py` for packaged bundle execution.\r\n\r\n### 2. Unified `QimeraAllReleases` Hub Discovery & Release Pipeline\r\n- Switched cloud release discovery across all components to **`QimeraVP-org/QimeraAllReleases`** using component tag prefixes (`qimera-ue-`, `hubnode-`, `linksystem-`, `injector-`).\r\n- Updated `.github/workflows/release.yml` to validate bundle contents, verify the PSF Authenticode signature on `runtime\\python.exe`, smoke-test `QimeraProjectInjector.exe` (`--version` and `--cli --help`), generate `SHA256SUMS.txt`, publish artifacts to `QimeraVP-org/QimeraAllReleases` under `injector-v1.2.0`, and publish a reference release in the source repository.\r\n\r\n### 3. Releases Tab, `QimeraRelease` UE 5.6 SDK Downloader & Long-Path Support\r\n- Added the **Releases** tab with persistent local SDK base selection (`%LOCALAPPDATA%\\QimeraProjectInjector\\config.json`, or portable `.injector_config.json`), automatic discovery of local `QimeraRelease` / `QimeraDevelopment` folders, recent SDK tracking, and a native folder browser (`/api/browse-folder`, `/api/set-sdk-root`).\r\n- Added the **`QimeraRelease` Cloud SDK Downloader** (`/api/sdk-releases/status`, `/api/sdk-releases/download`, `/api/sdk-releases/open-folder`):\r\n  - Discovers `qimera-ue-*` releases from `QimeraAllReleases`.\r\n  - Automatically downloads and reassembles multi-part split archives (`.zip.001`, `.zip.002`, \u2026).\r\n  - Verifies integrity against `SHA256SUMS.txt`, extracts with live progress reporting, and auto-activates the downloaded SDK as the active base root.\r\n- **Configurable SDK Download Directory (`/api/sdk-releases/set-dir`):** Persists a custom `sdk_releases_dir` (with reset to default), displays free disk space, warns on OneDrive paths, blocks UNC network paths and drive roots, and rejects changes while a job is running.\r\n- **Windows Long-Path (`>260` chars) Extraction & Cleanup:** Uses Windows extended-length (`\\\\?\\` / `\\\\?\\UNC\\`) paths and short temporary staging prefixes during zip extraction, SDK activation, and read-only-safe directory cleanup so deeply nested Unreal Engine SDK assets never fail on `MAX_PATH`.\r\n\r\n### 4. `QimeraHubNode` Workstation Agent Orchestrator\r\n- Integrated full `QimeraHubNode` lifecycle management in the UI (`/api/hubnode/status`, `/api/hubnode/install`, `/api/hubnode/start`, `/api/hubnode/stop`, `/api/hubnode/open-terminal`, `/api/hubnode/uninstall`, `/api/hubnode/autostart`):\r\n  - Browse `hubnode-*` releases, verify `SHA256SUMS.txt`, and install/uninstall locally.\r\n  - Start, stop, and probe running agents (process check + HTTP probe on port `4156`).\r\n  - Launch a live log tail terminal directly from the status snapshot and allow controls for externally started `QimeraHubNode` instances.\r\n  - Toggle Windows login autostart via `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`.\r\n\r\n### 5. `QimeraLinkSystem` Release Orchestrator & LAN Discovery\r\n- Added `QimeraLinkSystem` management in the UI (`/api/linksystem/status`, `/api/linksystem/download`, `/api/linksystem/scan-lan`, `/api/linksystem/lan-host`, `/api/linksystem/action`):\r\n  - Discover and download `linksystem-*` releases with SHA-256 verification.\r\n  - Inspect local Docker CLI availability and running `qimera-*` containers, trigger stack lifecycle actions, and probe service ports (API `4000`, Web UI `3000`, Hub `4150`).\r\n  - Scan the local LAN subnet to auto-discover an existing QimeraLinkSystem server and save or clear the configured LAN host.\r\n\r\n### 6. Encrypted GitHub Token Storage (Windows DPAPI)\r\n- Added optional GitHub Personal Access Token configuration in the UI (`/api/github-token`) encrypted at rest with **Windows DPAPI** (`CurrentUser` scope), masked status display, token clearing, and cross-host `Authorization` header stripping on redirects.\r\n- Removed the `git credential fill` fallback during non-interactive token resolution (now resolves cleanly via saved DPAPI token \u2192 `GITHUB_TOKEN`/`GH_TOKEN` \u2192 `gh` CLI) to prevent credential-manager prompts or stalls.\r\n\r\n### 7. UI/UX Refinements, Plugin Profile Cleanup & CI\r\n- Refined the **Ecosystem & Releases** UI layout with clearer component role badges and setup hints.\r\n- Removed obsolete **`BlueprintXML`** from the **VP Core** plugin profile (**VP Core = 42 plugins**, **VP Full = 48 plugins**) and added `BlueprintXML` to `EXCLUDED_PLUGIN_FOLDERS` and `OBSOLETE_UPROJECT_PLUGIN_NAMES`.\r\n- Added `.github/workflows/ci.yml` running `VERSION` validation, Python (`py_compile`) and Web UI JavaScript (`node --check`) syntax checks, the expanded `unittest` suite, full bundle build, PSF Authenticode signature verification, and launcher smoke tests on every push and PR.\r\n\r\n---\r\n\r\n## Upgrade Notes (from `v1.0.0`)\r\n\r\n- **Folder Layout Changed:** Extract the entire `QimeraProjectInjector-v1.2.0-win-x64.zip` archive into a folder and keep `QimeraProjectInjector.exe`, `runtime\\`, `app\\`, and `web\\` together (do not copy `QimeraProjectInjector.exe` out on its own).\r\n- **Settings Preserved:** Saved settings and recent projects in `%LOCALAPPDATA%\\QimeraProjectInjector\\` carry over automatically across upgrades.\r\n\r\n---\r\n\r\n## Commits Since `v1.0.0`\r\n\r\n- `618e00b` fix(releases): support Windows long paths (>260 chars) during SDK zip extraction and cleanup\r\n- `07b5d6b` fix(auth): drop `git credential fill` fallback during GitHub token resolution\r\n- `3437cf1` feat(releases): add configurable `QimeraRelease` download directory and atomic staged bundle output\r\n- `d5f1e32` build(packaging): add native C# `QimeraProjectInjector.exe` launcher stub for embedded Python bundle\r\n- `adec879` build(packaging): switch distribution from PyInstaller exe to PSF-signed embedded Python bundle\r\n- `86feef3` feat(releases): switch release discovery and CI publishing to `QimeraAllReleases`\r\n- `58970c3` feat(releases): add `QimeraRelease` SDK downloader with split-archive reassembly, SHA-256 check, and auto-activation\r\n- `93d98bd` fix(hubnode): launch live log tail from status snapshot and allow controls for running external agents\r\n- `bf51e09` style(ui): refine Ecosystem & Releases layout, role badges, and setup hints\r\n- `c3bf7c1` chore(plugins): remove obsolete `BlueprintXML` from VP Core and mark excluded\r\n- `cddaa59` feat(linksystem): add `QimeraLinkSystem` release orchestrator, LAN discovery, and UI management\r\n- `8605706` feat(auth): add DPAPI-encrypted GitHub token storage and UI configuration\r\n- `36843b9` chore(ci): add GitHub Actions CI workflow for syntax, unit tests, and `.exe` smoke verification\r\n- `634489a` feat(hubnode): integrate `QimeraHubNode` GitHub release dropdown and orchestrator\r\n- `dd4a41b` feat(injector): add Releases tab with persistent local SDK base selector and tests\r\n- `74699f1` update: release file updated\r\n\r\n**Full Changelog**: https://github.com/QimeraVP-org/QimeraProjectInjector/compare/v1.0.0...v1.2.0\r\n\r\n### Release Reference\r\n- **Source Repo:** `QimeraVP-org/QimeraProjectInjector`\r\n- **Source Tag:** `v1.2.0`\r\n- **Commit:** `731feb9`\r\n",
+    "assets": [
+      {
+        "id": 926101428,
+        "name": "QimeraProjectInjector-v1.2.0-win-x64.zip",
+        "size": 11717854,
+        "content_type": "application/zip",
+        "download_count": 7,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.2.0/QimeraProjectInjector-v1.2.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/926101428"
+      },
+      {
+        "id": 926101429,
+        "name": "SHA256SUMS.txt",
+        "size": 107,
+        "content_type": "text/plain",
+        "download_count": 1,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.2.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/926101429"
+      }
+    ]
+  },
+  {
+    "id": 494027426,
+    "tag_name": "hubnode-v1.2.0",
+    "name": "QimeraHubNode v1.2.0",
+    "published_at": "2026-12-23T04:49:48Z",
+    "created_at": "2026-12-22T21:49:06Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/hubnode-v1.2.0",
+    "body": "# Release Notes\r\n\r\n- **Release Date:** 2026-12-22\r\n- **Previous Release:** `v1.0.0`\r\n- **Commit:** `0bdeed2`\r\n- **Hub Release Tag:** `hubnode-v1.2.0` (`QimeraVP-org/QimeraAllReleases`)\r\n- **Platform:** Windows 10 / Windows 11 (x64)\r\n- **Runtime Requirement:** Standalone silent background executable (`WINDOWS_GUI` PE subsystem) \u2014 **no Node.js installation or external dependencies required**\r\n- **Full Changelog:** https://github.com/QimeraVP-org/QimeraHubNode-/compare/v1.0.0...v1.2.0\r\n\r\n---\r\n\r\n## Summary\r\n\r\n`v1.2.0` adds full **Project Sync** (manifest scanning, custom/resources scopes, Direct LAN P2P transfers, and Cloud Relay fallback), **orchestrated Unreal Engine project switching** with pre-launch Editor compilation and PID project detection, a **silent background `WINDOWS_GUI` executable** backed by a 30-day rolling log store and on-demand live log tail viewer, a redesigned **Qimera Broadcast Dark** Settings UI, embedded PE icon/version metadata, and unified publishing to **`QimeraAllReleases`**.\r\n\r\n---\r\n\r\n## Release Assets\r\n\r\n| File | Description |\r\n| :--- | :--- |\r\n| **`QimeraHubNode-v1.2.0-win-x64.zip`** | Portable distribution containing `QimeraHubNode.exe` and `README.md` |\r\n| **`SHA256SUMS.txt`** | SHA-256 checksum for verifying the `.zip` archive integrity |\r\n\r\n---\r\n\r\n## What's New Since `v1.0.0`\r\n\r\n### 1. Project Sync Engine (Manifest Scan, Direct LAN P2P & Cloud Relay)\r\n- Added `syncAgent.js` and Hub RPC handlers for studio-wide Unreal project synchronization:\r\n  - **Manifest & Hashing:** `sync_scan_manifest` (streaming live `sync_progress` events, configurable exclude patterns/directories, optional SHA-256 hashing, up to 100,000 files), `sync_cancel_scan`, and `sync_hash_files`.\r\n  - **Sync Scopes:** Supports `full_project`, `content_config`, **`content_resources`** (`Content/Resources`), and **`custom_folder`** (validated relative subfolder inside the project), paired with a new **`folder` browse mode** in `fsBrowser.js`.\r\n  - **Direct LAN P2P Transfer:** `sync_probe_listen`, `sync_probe_check`, and `sync_pull_from_peer` with multi-interface IPv4 discovery (`detectIpv4Interfaces`) and 15-minute transfer session TTL.\r\n  - **Cloud Relay Fallback:** `sync_relay_read_chunk`, `sync_relay_write_chunk`, `sync_relay_commit_file`, and `sync_relay_delete_files` with 10-minute staged write TTL and active-UE guardrails (`blockIfUeRunning` enabled by default).\r\n\r\n### 2. Orchestrated Project Switching, Pre-Launch UE Build & PID Detection\r\n- **Orchestrated `switch_project` Command:** Gracefully drains/exits an active Unreal Editor session (saving dirty levels unless disabled and optionally auto-relaunching PIE), launches the target `.uproject` and map, and emits `project_switch` completion events back to QimeraHub.\r\n- **PID `.uproject` Detection & Telemetry Sync:** Automatically inspects running Unreal Editor process command lines (`detectUprojectFromPid`) and synchronizes active project state and telemetry on reconnect.\r\n- **Automatic Pre-Launch Editor Build:** For Windows C++ projects containing a `Source/` directory, automatically locates and runs Unreal `Build.bat` (`<Project>Editor Win64 Development`) before launching Unreal Editor so missing or stale plugin DLLs compile first. Controlled via `skipBuild` (default `true` on fast project switches) and environment variables `QIMERA_SKIP_AUTO_BUILD`, `QIMERA_AUTO_BUILD`, `QIMERA_BUILD_PLATFORM`, and `QIMERA_BUILD_CONFIGURATION`.\r\n\r\n### 3. Silent Background Executable (`WINDOWS_GUI`), Rolling Logs & Live Log Viewer\r\n- **Silent Background Mode:** Standalone `QimeraHubNode.exe` now builds with PE subsystem **`WINDOWS_GUI`** (no persistent console window required).\r\n- **30-Day Rolling Daily Log Store (`logStore.js`):** Writes daily logs (`qimera-hub-node-YYYY-MM-DD.log`) under `<configDir>\\logs` (configurable via `--log-dir`, `QIMERA_NODE_LOG_DIR`, and `QIMERA_LOG_RETENTION_DAYS`) and automatically prunes expired log files.\r\n- **On-Demand Live Log Terminal:** Added `POST /api/open-terminal` and `POST /api/open-logs-folder` in the local Settings server (`http://127.0.0.1:4156`) launching a read-only PowerShell log tail (using Base64-encoded commands with a hidden wrapper window) so closing the terminal window never stops `QimeraHubNode`.\r\n\r\n### 4. Redesigned Settings UI (Qimera Broadcast Dark)\r\n- Updated the embedded Settings & Live Activity web UI (`http://127.0.0.1:4156`) to match the **Qimera Broadcast Dark** design system and added direct controls for opening the live log terminal and logs directory.\r\n\r\n### 5. Executable Metadata, CLI `--version`, CI & `QimeraAllReleases` Publishing\r\n- Embedded the Qimera application icon and Windows PE `VersionInfo` metadata (`FileDescription`, `ProductName`, `ProductVersion`) into `QimeraHubNode.exe` via `rcedit`.\r\n- Added `--version` CLI flag to `QimeraHubNode.exe` and `agent.js`.\r\n- Added `.github/workflows/ci.yml` running JS syntax checks, `npm test`, `npm audit --omit=dev`, `.exe` build, PE subsystem (`WINDOWS_GUI`) and `VersionInfo` verification, and `--version` smoke testing.\r\n- Updated `.github/workflows/release.yml` to publish binary packages to `QimeraVP-org/QimeraAllReleases` under `hubnode-v1.2.0` alongside a reference release with `SHA256SUMS.txt` in the source repository.\r\n\r\n---\r\n\r\n## Upgrade Notes (from `v1.0.0`)\r\n\r\n- **No Console Window on Launch:** `QimeraHubNode.exe` now runs silently in the background. Use **`http://127.0.0.1:4156`** (or `QimeraProjectInjector` \u2192 **HubNode**) to manage settings or open a live log terminal at any time.\r\n- **Configuration Preserved:** Existing `%APPDATA%\\QimeraHubNode\\config.json` (or portable `config.json`) settings carry over seamlessly.\r\n\r\n---\r\n\r\n## Commits Since `v1.0.0`\r\n\r\n- `0bdeed2` feat(sync): add `content_resources` and `custom_folder` sync scopes with folder browse mode\r\n- `ea8ad60` ci(release): publish source reference release alongside `QimeraAllReleases` distribution\r\n- `3245637` ci(release): publish `QimeraHubNode` releases to `QimeraAllReleases` under `hubnode` tag\r\n- `8691f7f` fix(logs): encode PowerShell live log tail command and hide wrapper cmd window\r\n- `bee5e65` chore(build): embed Qimera icon and PE `VersionInfo` metadata via `rcedit`\r\n- `0bded6a` chore(ci): add CI workflow, `--version` flag, and PE subsystem/smoke verification in `release.yml`\r\n- `a3f1ed2` feat(sync): add `syncAgent` manifest scan, Direct LAN P2P probe/transfer, and Cloud Relay RPCs\r\n- `989042c` style(ui): align `QimeraHubNode` settings UI with Qimera Broadcast Dark design system\r\n- `fa5fc55` feat: add orchestrated project switch handling, PID project detection, and telemetry sync\r\n- `40fab8d` feat: add persistent `logStore`, live log controls, and silent `WINDOWS_GUI` exe subsystem\r\n- `da199bb` update: add flags to run the ue engine\r\n- `8889806` chore(ci): normalize release tag validation and upgrade actions to v5\r\n\r\n**Full Changelog**: https://github.com/QimeraVP-org/QimeraHubNode/compare/v1.0.0...v1.2.0\r\n\r\n### Release Reference\r\n- **Source Repo:** `QimeraVP-org/QimeraHubNode`\r\n- **Source Tag:** `v1.2.0`\r\n- **Commit:** `0bdeed2`\r\n",
+    "assets": [
+      {
+        "id": 925832586,
+        "name": "QimeraHubNode-v1.2.0-win-x64.zip",
+        "size": 34608235,
+        "content_type": "application/zip",
+        "download_count": 3,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.2.0/QimeraHubNode-v1.2.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925832586"
+      },
+      {
+        "id": 925832583,
+        "name": "SHA256SUMS.txt",
+        "size": 99,
+        "content_type": "text/plain",
+        "download_count": 3,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.2.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/925832583"
+      }
+    ]
+  }
+]
