@@ -1,0 +1,83 @@
+name: Update Releases Manifest
+
+on:
+  release:
+    types: [ published, edited, deleted, unpublished, prereleased, released ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-releases-manifest
+  cancel-in-progress: false
+
+jobs:
+  generate-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Fetch releases and write releases.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/${{ github.repository }}/releases?per_page=100" | python3 -c '
+          import json, sys
+          raw = json.load(sys.stdin)
+          items = []
+          if isinstance(raw, list):
+              for entry in raw:
+                  if isinstance(entry, list):
+                      items.extend(entry)
+                  elif isinstance(entry, dict):
+                      items.append(entry)
+          out = []
+          for rel in items:
+              if not isinstance(rel, dict) or rel.get("draft"):
+                  continue
+              assets = []
+              for a in rel.get("assets") or []:
+                  if not isinstance(a, dict):
+                      continue
+                  assets.append({
+                      "id": a.get("id"),
+                      "name": str(a.get("name") or ""),
+                      "size": int(a.get("size") or 0),
+                      "content_type": str(a.get("content_type") or ""),
+                      "download_count": int(a.get("download_count") or 0),
+                      "browser_download_url": str(a.get("browser_download_url") or ""),
+                      "url": str(a.get("url") or ""),
+                  })
+              out.append({
+                  "id": rel.get("id"),
+                  "tag_name": str(rel.get("tag_name") or ""),
+                  "name": str(rel.get("name") or ""),
+                  "published_at": str(rel.get("published_at") or rel.get("created_at") or ""),
+                  "created_at": str(rel.get("created_at") or ""),
+                  "draft": bool(rel.get("draft", False)),
+                  "prerelease": bool(rel.get("prerelease", False)),
+                  "html_url": str(rel.get("html_url") or ""),
+                  "body": str(rel.get("body") or ""),
+                  "assets": assets,
+              })
+          with open("releases.json", "w", encoding="utf-8") as fh:
+              json.dump(out, fh, indent=2)
+              fh.write("\n")
+          print(f"Wrote {len(out)} release(s) to releases.json")
+          '
+
+      - name: Commit and push updated manifest
+        run: |
+          if [ -z "$(git status --porcelain -- releases.json)" ]; then
+            echo "releases.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          git commit -m "chore: update releases.json manifest"
+          git push origin HEAD:main
