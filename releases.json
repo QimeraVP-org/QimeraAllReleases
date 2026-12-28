@@ -1,5 +1,36 @@
 [
   {
+    "id": 501393207,
+    "tag_name": "hubnode-v1.3.0",
+    "name": "QimeraHubNode v1.3.0",
+    "published_at": "2026-12-28T19:53:45Z",
+    "created_at": "2026-12-28T19:51:16Z",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/hubnode-v1.3.0",
+    "body": "**Full Changelog**: https://github.com/QimeraVP-org/QimeraHubNode/compare/v1.2.0...v1.3.0\n\n### Release Reference\n- **Source Repo:** `QimeraVP-org/QimeraHubNode`\n- **Source Tag:** `v1.3.0`\n- **Commit:** `7aa6e53`\n",
+    "assets": [
+      {
+        "id": 960563667,
+        "name": "QimeraHubNode-v1.3.0-win-x64.zip",
+        "size": 34617555,
+        "content_type": "application/zip",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.3.0/QimeraHubNode-v1.3.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/960563667"
+      },
+      {
+        "id": 960563668,
+        "name": "SHA256SUMS.txt",
+        "size": 99,
+        "content_type": "text/plain",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.3.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/960563668"
+      }
+    ]
+  },
+  {
     "id": 494775589,
     "tag_name": "injector-v1.2.1",
     "name": "QimeraProjectInjector v1.2.1",
