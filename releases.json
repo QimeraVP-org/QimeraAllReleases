@@ -1,5 +1,36 @@
 [
   {
+    "id": 501208565,
+    "tag_name": "injector-v1.3.0",
+    "name": "QimeraProjectInjector v1.3.0",
+    "published_at": "2026-12-28T17:16:57Z",
+    "created_at": "2026-12-28T17:08:46Z",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/injector-v1.3.0",
+    "body": "**Full Changelog**: https://github.com/QimeraVP-org/QimeraProjectInjector/compare/v1.2.1...v1.3.0\n\n### Release Reference\n- **Source Repo:** `QimeraVP-org/QimeraProjectInjector`\n- **Source Tag:** `v1.3.0`\n- **Commit:** `a551d4c`\n",
+    "assets": [
+      {
+        "id": 959807610,
+        "name": "QimeraProjectInjector-v1.3.0-win-x64.zip",
+        "size": 11736027,
+        "content_type": "application/zip",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.3.0/QimeraProjectInjector-v1.3.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/959807610"
+      },
+      {
+        "id": 959807601,
+        "name": "SHA256SUMS.txt",
+        "size": 107,
+        "content_type": "text/plain",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.3.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/959807601"
+      }
+    ]
+  },
+  {
     "id": 494775589,
     "tag_name": "injector-v1.2.1",
     "name": "QimeraProjectInjector v1.2.1",
