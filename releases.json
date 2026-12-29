@@ -1,5 +1,36 @@
 [
   {
+    "id": 502566264,
+    "tag_name": "linksystem-v1.3.0",
+    "name": "QimeraLinkSystem v1.3.0",
+    "published_at": "2026-12-29T15:06:50Z",
+    "created_at": "2026-12-29T15:06:06Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/linksystem-v1.3.0",
+    "body": "**Full Changelog**: https://github.com/QimeraVP-org/QimeraLinkSystem/compare/v1.2.0...v1.3.0\n\n### Release Reference\n- **Source Repo:** `QimeraVP-org/QimeraLinkSystem`\n- **Source Tag:** `v1.3.0`\n- **Commit:** `4e9f867`\n",
+    "assets": [
+      {
+        "id": 965759041,
+        "name": "QimeraLinkSystem-v1.3.0-win-x64.zip",
+        "size": 264921424,
+        "content_type": "application/zip",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.3.0/QimeraLinkSystem-v1.3.0-win-x64.zip",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965759041"
+      },
+      {
+        "id": 965759045,
+        "name": "SHA256SUMS.txt",
+        "size": 102,
+        "content_type": "text/plain",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.3.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965759045"
+      }
+    ]
+  },
+  {
     "id": 502564325,
     "tag_name": "injector-v1.3.0",
     "name": "QimeraProjectInjector v1.3.0",
