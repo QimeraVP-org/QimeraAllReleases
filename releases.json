@@ -1,5 +1,72 @@
 [
   {
+    "id": 502592233,
+    "tag_name": "qimera-ue-v1.3.0",
+    "name": "QimeraUE v1.3.0",
+    "published_at": "2026-12-29T15:47:08Z",
+    "created_at": "2026-12-29T15:08:45Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/tag/qimera-ue-v1.3.0",
+    "body": "## QimeraUE v1.3.0\n\nBinary-only Unreal Engine 5.6 Editor SDK (v1.3.0).\n\n### Release Reference\n- **Source Repo:** `QimeraVP-org/QimeraDevelopment`\n- **Source Tag:** `v1.3.0`\n- **Commit:** `c854c42c`\n\n### Checksums (`SHA256SUMS.txt`)\n```text\n10ee4a32167d430038eb8947e9e9b2b625d4e5dc21df51655746482bcbdb866d  QimeraUE-v1.3.0-win-x64.zip.001\n09fd2cf5a194c4a3e51347bfafd6c5988dc7858dddd560aa443fcb2b6238a759  QimeraUE-v1.3.0-win-x64.zip.002\n3fb5f5b009fede15286b55c1b4ca3224d825964679cd3e36b1ef7e8fd3a7c961  QimeraUE-v1.3.0-win-x64.zip.003\n1d6f2cceb70cc554f301fb11e345d661fcc76858da1bfeadf45d32fbb8580611  QimeraUE-v1.3.0-win-x64.zip.004\n913577c70ee7e9462a37774402e0642065d089c3826b3189bea055d5a4828eef  Join-QimeraUE-v1.3.0.bat\n```",
+    "assets": [
+      {
+        "id": 965851592,
+        "name": "Join-QimeraUE-v1.3.0.bat",
+        "size": 318,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/Join-QimeraUE-v1.3.0.bat",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851592"
+      },
+      {
+        "id": 965851618,
+        "name": "QimeraUE-v1.3.0-win-x64.zip.001",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/QimeraUE-v1.3.0-win-x64.zip.001",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851618"
+      },
+      {
+        "id": 965851607,
+        "name": "QimeraUE-v1.3.0-win-x64.zip.002",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/QimeraUE-v1.3.0-win-x64.zip.002",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851607"
+      },
+      {
+        "id": 965851621,
+        "name": "QimeraUE-v1.3.0-win-x64.zip.003",
+        "size": 1992294400,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/QimeraUE-v1.3.0-win-x64.zip.003",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851621"
+      },
+      {
+        "id": 965851611,
+        "name": "QimeraUE-v1.3.0-win-x64.zip.004",
+        "size": 1074839615,
+        "content_type": "application/octet-stream",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/QimeraUE-v1.3.0-win-x64.zip.004",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851611"
+      },
+      {
+        "id": 965851676,
+        "name": "SHA256SUMS.txt",
+        "size": 483,
+        "content_type": "text/plain; charset=utf-8",
+        "download_count": 0,
+        "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/qimera-ue-v1.3.0/SHA256SUMS.txt",
+        "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965851676"
+      }
+    ]
+  },
+  {
     "id": 502566264,
     "tag_name": "linksystem-v1.3.0",
     "name": "QimeraLinkSystem v1.3.0",
@@ -15,7 +82,7 @@
         "name": "QimeraLinkSystem-v1.3.0-win-x64.zip",
         "size": 264921424,
         "content_type": "application/zip",
-        "download_count": 0,
+        "download_count": 3,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.3.0/QimeraLinkSystem-v1.3.0-win-x64.zip",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965759041"
       },
@@ -24,7 +91,7 @@
         "name": "SHA256SUMS.txt",
         "size": 102,
         "content_type": "text/plain",
-        "download_count": 0,
+        "download_count": 2,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/linksystem-v1.3.0/SHA256SUMS.txt",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965759045"
       }
@@ -46,7 +113,7 @@
         "name": "QimeraProjectInjector-v1.3.0-win-x64.zip",
         "size": 11761699,
         "content_type": "application/zip",
-        "download_count": 0,
+        "download_count": 4,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.3.0/QimeraProjectInjector-v1.3.0-win-x64.zip",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965752036"
       },
@@ -55,7 +122,7 @@
         "name": "SHA256SUMS.txt",
         "size": 107,
         "content_type": "text/plain",
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/injector-v1.3.0/SHA256SUMS.txt",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965752031"
       }
@@ -77,7 +144,7 @@
         "name": "QimeraHubNode-v1.3.0-win-x64.zip",
         "size": 34628390,
         "content_type": "application/zip",
-        "download_count": 0,
+        "download_count": 3,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.3.0/QimeraHubNode-v1.3.0-win-x64.zip",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965753840"
       },
@@ -86,7 +153,7 @@
         "name": "SHA256SUMS.txt",
         "size": 99,
         "content_type": "text/plain",
-        "download_count": 0,
+        "download_count": 3,
         "browser_download_url": "https://github.com/QimeraVP-org/QimeraAllReleases/releases/download/hubnode-v1.3.0/SHA256SUMS.txt",
         "url": "https://api.github.com/repos/QimeraVP-org/QimeraAllReleases/releases/assets/965753853"
       }
